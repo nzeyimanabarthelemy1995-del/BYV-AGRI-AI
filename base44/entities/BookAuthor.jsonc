@@ -1,0 +1,71 @@
+{
+  "name": "BookAuthor",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "description": "Reference to the Book"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "User id of the author / contributor"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Display name (denormalized)"
+    },
+    "author_role": {
+      "type": "string",
+      "enum": [
+        "author",
+        "co_author",
+        "editor",
+        "contributor"
+      ],
+      "default": "author"
+    }
+  },
+  "required": [
+    "book_id",
+    "user_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

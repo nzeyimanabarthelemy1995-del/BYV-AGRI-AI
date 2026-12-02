@@ -1,0 +1,119 @@
+{
+  "name": "Field",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "size": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "default": "acres"
+    },
+    "current_crop": {
+      "type": "string"
+    },
+    "growth_stage": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "land_preparation",
+        "planted",
+        "vegetative",
+        "flowering",
+        "maturation",
+        "harvested"
+      ],
+      "default": "land_preparation"
+    },
+    "irrigation_status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "irrigating",
+        "idle",
+        "overdue"
+      ],
+      "default": "idle"
+    },
+    "disease_risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "low"
+    },
+    "soil_type": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "farm_id",
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

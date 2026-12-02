@@ -1,0 +1,83 @@
+{
+  "name": "PaymentTransaction",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "payment_intent_id": {
+      "type": "string",
+      "description": "Reference to the originating PaymentIntent"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Payment provider name. Empty while no provider is connected."
+    },
+    "provider_transaction_id": {
+      "type": "string",
+      "description": "Provider-side transaction id. NEVER invented \u2014 set only by the provider callback."
+    },
+    "amount": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "succeeded",
+        "failed",
+        "refunded"
+      ],
+      "default": "pending"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the provider confirmed this transaction"
+    }
+  },
+  "required": [
+    "user_id",
+    "order_id",
+    "amount",
+    "currency",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

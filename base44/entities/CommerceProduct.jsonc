@@ -1,0 +1,71 @@
+{
+  "name": "CommerceProduct",
+  "type": "object",
+  "properties": {
+    "product_type": {
+      "type": "string",
+      "enum": [
+        "book",
+        "course",
+        "subscription",
+        "future",
+        "marketplace"
+      ],
+      "description": "What kind of sellable this product represents"
+    },
+    "reference_id": {
+      "type": "string",
+      "description": "Id of the underlying record (e.g. Book id for product_type=book, MarketplaceListing id for product_type=marketplace)"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "inactive"
+      ],
+      "default": "draft"
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Owning organization when the product is org-scoped (optional)"
+    }
+  },
+  "required": [
+    "product_type",
+    "reference_id",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "name": "Organization",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "organization_type": {
+      "type": "string",
+      "enum": [
+        "farm_cooperative",
+        "commercial_farm",
+        "smallholder",
+        "enterprise",
+        "government",
+        "ngo",
+        "research",
+        "other"
+      ],
+      "default": "farm_cooperative"
+    },
+    "country": {
+      "type": "string"
+    },
+    "country_code": {
+      "type": "string",
+      "description": "ISO alpha-2 country code (location foundation)"
+    },
+    "admin_level_1": {
+      "type": "string",
+      "description": "Administrative unit name (level 1) \u2014 country-specific label"
+    },
+    "admin_level_2": {
+      "type": "string"
+    },
+    "admin_level_3": {
+      "type": "string"
+    },
+    "locality": {
+      "type": "string",
+      "description": "Village / town / locality"
+    },
+    "language": {
+      "type": "string",
+      "description": "Primary working language code for the organization"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "primary_contact": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "trial",
+        "suspended",
+        "archived"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

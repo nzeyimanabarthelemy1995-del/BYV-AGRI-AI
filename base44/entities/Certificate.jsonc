@@ -1,0 +1,60 @@
+{
+  "name": "Certificate",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "course_title": {
+      "type": "string"
+    },
+    "verification_id": {
+      "type": "string",
+      "description": "Public verification code (unique)"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed_lessons_count": {
+      "type": "integer"
+    },
+    "course_lessons_count": {
+      "type": "integer"
+    },
+    "assessment_score": {
+      "type": "number",
+      "description": "Best passing assessment score (null if course has no assessment)"
+    },
+    "assessment_attempt_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "course_id",
+    "verification_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

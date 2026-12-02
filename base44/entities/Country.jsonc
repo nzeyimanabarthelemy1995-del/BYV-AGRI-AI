@@ -1,0 +1,87 @@
+{
+  "name": "Country",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 code (e.g. BI, KE)"
+    },
+    "iso3": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-3 code (e.g. BDI, KEN)"
+    },
+    "default_language": {
+      "type": "string",
+      "default": "en"
+    },
+    "supported_languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "default_currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "supported_currencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "admin_levels": {
+      "type": "array",
+      "description": "Ordered administrative hierarchy levels for this country. Generic level metadata \u2014 labels and count differ by country.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer"
+          },
+          "label": {
+            "type": "string"
+          },
+          "label_plural": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "code"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "ProductReview",
+  "type": "object",
+  "properties": {
+    "listing_id": {
+      "type": "string",
+      "description": "Reference to the MarketplaceListing"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Reviewer user id"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Denormalized reviewer display name"
+    },
+    "rating": {
+      "type": "integer",
+      "default": 5
+    },
+    "comment": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "pending_review",
+        "rejected",
+        "removed"
+      ],
+      "default": "published"
+    },
+    "admin_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "listing_id",
+    "user_id",
+    "rating"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

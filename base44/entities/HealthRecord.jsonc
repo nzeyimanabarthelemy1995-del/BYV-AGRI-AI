@@ -1,0 +1,154 @@
+{
+  "name": "HealthRecord",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "livestock_id": {
+      "type": "string"
+    },
+    "animal_group": {
+      "type": "string"
+    },
+    "observation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "symptoms": {
+      "type": "string"
+    },
+    "observations": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "weight_unit": {
+      "type": "string",
+      "default": "kg"
+    },
+    "temperature": {
+      "type": "number"
+    },
+    "appetite": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "reduced",
+        "none",
+        "increased"
+      ],
+      "default": "normal"
+    },
+    "behavior": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "lethargic",
+        "agitated",
+        "isolated"
+      ],
+      "default": "normal"
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "observation",
+        "treatment",
+        "critical"
+      ],
+      "default": "observation"
+    },
+    "treatment_notes": {
+      "type": "string"
+    },
+    "vaccination": {
+      "type": "boolean",
+      "default": false
+    },
+    "vaccination_name": {
+      "type": "string"
+    },
+    "deworming": {
+      "type": "boolean",
+      "default": false
+    },
+    "follow_up_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "professional_review": {
+      "type": "boolean",
+      "default": false
+    },
+    "professional_notes": {
+      "type": "string"
+    },
+    "attachment_uri": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "farm_id",
+    "observation_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

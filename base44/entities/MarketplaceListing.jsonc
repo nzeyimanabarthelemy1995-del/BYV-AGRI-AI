@@ -1,0 +1,182 @@
+{
+  "name": "MarketplaceListing",
+  "type": "object",
+  "properties": {
+    "seller_id": {
+      "type": "string",
+      "description": "User id of the listing owner (seller)"
+    },
+    "seller_name": {
+      "type": "string",
+      "description": "Denormalized seller display name"
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Owning organization when the listing is org-scoped (optional)"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Marketplace category (see MarketplaceCategory taxonomy)"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "quantity_available": {
+      "type": "number",
+      "default": 1
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "piece",
+        "kg",
+        "ton",
+        "bag",
+        "liter",
+        "crate",
+        "dozen",
+        "box"
+      ],
+      "default": "piece"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "new",
+        "used",
+        "fresh",
+        "processed"
+      ],
+      "default": "fresh"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "country": {
+      "type": "string"
+    },
+    "country_code": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "locality": {
+      "type": "string"
+    },
+    "gps_lat": {
+      "type": "number"
+    },
+    "gps_lng": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "published",
+        "rejected",
+        "archived",
+        "sold_out"
+      ],
+      "default": "draft"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Linked CommerceProduct id (created on approval for checkout reuse)"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "seller_id",
+    "title",
+    "category"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.seller_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.seller_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

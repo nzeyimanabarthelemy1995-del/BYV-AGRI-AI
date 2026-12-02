@@ -1,0 +1,178 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "subscriber_id": {
+      "type": "string",
+      "description": "User id owning the subscription (for individual subscriptions)"
+    },
+    "subscriber_type": {
+      "type": "string",
+      "enum": [
+        "user",
+        "organization"
+      ],
+      "default": "user"
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Organization id when subscriber_type is organization"
+    },
+    "plan_code": {
+      "type": "string"
+    },
+    "plan_name": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string",
+      "description": "Reference to the SubscriptionPlan record"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "trial",
+        "active",
+        "past_due",
+        "cancelled",
+        "expired",
+        "suspended",
+        "pending"
+      ],
+      "default": "trial"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "unpaid",
+        "pending",
+        "paid",
+        "failed",
+        "refunded"
+      ],
+      "default": "unpaid"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Payment provider name (e.g. stripe). Null/empty while no provider is connected."
+    },
+    "provider_subscription_id": {
+      "type": "string",
+      "description": "Provider-side subscription id (set only after provider confirmation)"
+    },
+    "billing_period": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "weekly",
+        "annual"
+      ],
+      "default": "monthly"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country code for country-aware billing"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Subscription end date (expiry)"
+    },
+    "renewal_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "trial_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "auto_renew": {
+      "type": "boolean",
+      "default": false
+    },
+    "cancellation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cancelled_reason": {
+      "type": "string"
+    },
+    "features_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Feature codes granted by the plan at subscription time (snapshot for stable gating)"
+    }
+  },
+  "required": [
+    "subscriber_id",
+    "plan_code",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.subscriber_id": "{{user.id}}"
+        },
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.subscriber_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

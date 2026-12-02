@@ -1,0 +1,132 @@
+{
+  "name": "Farm",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "country_code": {
+      "type": "string",
+      "description": "ISO alpha-2 country code (Phase 2.6 location foundation)"
+    },
+    "region": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "admin_level_1": {
+      "type": "string",
+      "description": "Administrative unit name (level 1) \u2014 country-specific label"
+    },
+    "admin_level_2": {
+      "type": "string"
+    },
+    "admin_level_3": {
+      "type": "string"
+    },
+    "admin_level_4": {
+      "type": "string"
+    },
+    "admin_level_5": {
+      "type": "string"
+    },
+    "locality": {
+      "type": "string",
+      "description": "Village / town / locality"
+    },
+    "gps_lat": {
+      "type": "number"
+    },
+    "gps_lng": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number"
+    },
+    "land_unit": {
+      "type": "string",
+      "enum": [
+        "acres",
+        "hectares",
+        "square_meters"
+      ],
+      "default": "acres"
+    },
+    "farm_type": {
+      "type": "string",
+      "enum": [
+        "crop",
+        "livestock",
+        "mixed",
+        "poultry",
+        "dairy",
+        "aquaculture"
+      ],
+      "default": "mixed"
+    }
+  },
+  "required": [
+    "name",
+    "organization_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

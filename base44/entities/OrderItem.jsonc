@@ -1,0 +1,74 @@
+{
+  "name": "OrderItem",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "Reference to the parent Order"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Denormalized customer user id (for RLS \u2014 never set by the client to another user)"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Reference to the CommerceProduct"
+    },
+    "reference_type": {
+      "type": "string",
+      "enum": [
+        "book",
+        "course",
+        "subscription",
+        "future",
+        "marketplace"
+      ]
+    },
+    "reference_id": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1
+    },
+    "unit_price": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    }
+  },
+  "required": [
+    "order_id",
+    "product_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

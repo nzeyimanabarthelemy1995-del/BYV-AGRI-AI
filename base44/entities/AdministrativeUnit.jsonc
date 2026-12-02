@@ -1,0 +1,56 @@
+{
+  "name": "AdministrativeUnit",
+  "type": "object",
+  "properties": {
+    "country_id": {
+      "type": "string",
+      "description": "Reference to Country record id"
+    },
+    "country_code": {
+      "type": "string",
+      "description": "ISO alpha-2 country code (denormalized for fast filtering)"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Parent administrative unit id (null/empty for top-level units)"
+    },
+    "level": {
+      "type": "integer",
+      "description": "Hierarchy level (1 = top level). Depth is country-specific."
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "level_label": {
+      "type": "string",
+      "description": "Label for this level as configured for the country (e.g. Province, District)"
+    }
+  },
+  "required": [
+    "country_id",
+    "country_code",
+    "level",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

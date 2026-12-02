@@ -1,0 +1,242 @@
+{
+  "name": "AgricultureKnowledge",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Knowledge record title"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier (unique within scope)"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short summary used in lists and search results"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full article body (Markdown)"
+    },
+    "category": {
+      "type": "string",
+      "description": "Knowledge category (extensible \u2014 see src/lib/knowledgeCategories.js)",
+      "default": "general"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "crop": {
+      "type": "string",
+      "description": "Crop the record applies to (e.g. Maize). Leave blank for general records."
+    },
+    "livestock": {
+      "type": "string",
+      "description": "Livestock species the record applies to, when relevant"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Free-form tags for discovery"
+    },
+    "country": {
+      "type": "string",
+      "description": "ISO alpha-2 country code when the record is country-specific"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "fr",
+        "sw",
+        "rn"
+      ],
+      "default": "en"
+    },
+    "description": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "season": {
+      "type": "string"
+    },
+    "soil": {
+      "type": "string"
+    },
+    "water": {
+      "type": "string"
+    },
+    "fertilizer": {
+      "type": "string"
+    },
+    "pests": {
+      "type": "string"
+    },
+    "diseases": {
+      "type": "string"
+    },
+    "prevention": {
+      "type": "string"
+    },
+    "harvest": {
+      "type": "string"
+    },
+    "post_harvest": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Attribution / source of the information (required for published records)"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Optional URL to the original source. Never fabricated."
+    },
+    "author_id": {
+      "type": "string",
+      "description": "User id of the author (when authored by a named user)"
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Owning organization when the record is org-scoped"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "reviewed",
+        "published"
+      ],
+      "default": "draft",
+      "description": "Legacy review status (kept for back-compat with the existing knowledge page)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "published",
+        "archived"
+      ],
+      "default": "draft",
+      "description": "Canonical publishing workflow status"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "subscriber",
+        "private"
+      ],
+      "default": "public"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "User id of the reviewer"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_by": {
+      "type": "string",
+      "description": "User id of the last editor"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "data.review_status": "published"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

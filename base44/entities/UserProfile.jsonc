@@ -1,0 +1,252 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to the built-in User id this profile extends"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "profile_photo": {
+      "type": "string",
+      "description": "Private file_uri of an uploaded profile photo"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "preferred_language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "fr",
+        "sw",
+        "rn"
+      ],
+      "default": "en"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country name"
+    },
+    "country_code": {
+      "type": "string",
+      "description": "ISO alpha-2 country code"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "user_type": {
+      "type": "string",
+      "enum": [
+        "farmer",
+        "livestock_keeper",
+        "student",
+        "trainer",
+        "expert",
+        "veterinarian",
+        "agronomist",
+        "cooperative",
+        "business",
+        "processor",
+        "supplier",
+        "buyer",
+        "ngo",
+        "government",
+        "byv_staff",
+        "executive",
+        "admin",
+        "other"
+      ],
+      "default": "farmer"
+    },
+    "professional_role": {
+      "type": "string"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "experienced",
+        "expert"
+      ],
+      "default": "beginner"
+    },
+    "main_activity": {
+      "type": "string"
+    },
+    "farmer_status": {
+      "type": "boolean",
+      "default": false
+    },
+    "livestock_keeper_status": {
+      "type": "boolean",
+      "default": false
+    },
+    "trainer_status": {
+      "type": "boolean",
+      "default": false
+    },
+    "expert_status": {
+      "type": "boolean",
+      "default": false
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "onboarding_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "complete"
+      ],
+      "default": "pending"
+    },
+    "onboarding_step": {
+      "type": "integer",
+      "default": 0
+    },
+    "location_id": {
+      "type": "string",
+      "description": "Reference to AdministrativeUnit representing residence"
+    },
+    "admin_level_1": {
+      "type": "string"
+    },
+    "admin_level_2": {
+      "type": "string"
+    },
+    "admin_level_3": {
+      "type": "string"
+    },
+    "admin_level_4": {
+      "type": "string"
+    },
+    "admin_level_5": {
+      "type": "string"
+    },
+    "locality": {
+      "type": "string"
+    },
+    "gps_lat": {
+      "type": "number"
+    },
+    "gps_lng": {
+      "type": "number"
+    },
+    "has_farm": {
+      "type": "boolean",
+      "default": false
+    },
+    "has_livestock": {
+      "type": "boolean",
+      "default": false
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "crop_interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Crops the user is interested in (interest only \u2014 never creates Crop records)"
+    },
+    "livestock_interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Livestock species the user is interested in (interest only \u2014 never creates Livestock records)"
+    },
+    "training_interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

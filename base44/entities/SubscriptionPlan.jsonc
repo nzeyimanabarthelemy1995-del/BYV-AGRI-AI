@@ -1,0 +1,112 @@
+{
+  "name": "SubscriptionPlan",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "free",
+        "farmer",
+        "professional",
+        "cooperative",
+        "organization",
+        "enterprise"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "integer",
+      "default": 0
+    },
+    "description": {
+      "type": "string"
+    },
+    "billing_interval": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "yearly"
+      ],
+      "default": "monthly"
+    },
+    "price": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "trial_days": {
+      "type": "integer",
+      "default": 0
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0
+    },
+    "features": {
+      "type": "array",
+      "description": "Feature entitlement codes enabled by this plan",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "content_access": {
+      "type": "array",
+      "description": "Content access scopes granted by this plan (e.g. 'books:subscription'). Empty means the plan grants subscription content by default when active (legacy behavior).",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "limits": {
+      "type": "object",
+      "description": "Usage limits (e.g. max_farms, max_records). Stored as a free object.",
+      "default": {}
+    },
+    "billing_periods": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "monthly",
+          "weekly",
+          "annual"
+        ]
+      },
+      "default": []
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "code",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

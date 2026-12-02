@@ -1,0 +1,146 @@
+{
+  "name": "Livestock",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "animal_id": {
+      "type": "string"
+    },
+    "is_group": {
+      "type": "boolean",
+      "default": false
+    },
+    "group_name": {
+      "type": "string"
+    },
+    "species": {
+      "type": "string"
+    },
+    "species_label": {
+      "type": "string"
+    },
+    "breed": {
+      "type": "string"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "mixed"
+      ],
+      "default": "mixed"
+    },
+    "birth_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "weight_unit": {
+      "type": "string",
+      "default": "kg"
+    },
+    "count": {
+      "type": "number",
+      "default": 1
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "observation",
+        "treatment",
+        "critical"
+      ],
+      "default": "healthy"
+    },
+    "vaccination_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "production_type": {
+      "type": "string"
+    },
+    "production_stage": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "sold",
+        "deceased"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "farm_id",
+    "species"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "name": "Book",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Private file_uri or public URL of the book cover"
+    },
+    "category": {
+      "type": "string",
+      "default": "general",
+      "description": "Book category (extensible \u2014 see src/lib/knowledgeCategories.js)"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "fr",
+        "sw",
+        "rn"
+      ],
+      "default": "en"
+    },
+    "author_id": {
+      "type": "string",
+      "description": "Primary author user id"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Display name of the primary author (denormalized for lists)"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "published",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "free",
+        "subscription",
+        "purchase"
+      ],
+      "default": "free"
+    },
+    "price": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "isbn_or_identifier": {
+      "type": "string",
+      "description": "Optional ISBN or internal identifier. Never fabricated."
+    },
+    "source": {
+      "type": "string",
+      "description": "Attribution / origin of the book content"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_chapters": {
+      "type": "integer",
+      "default": 0,
+      "description": "Denormalized published chapter count for the library"
+    },
+    "estimated_reading_time": {
+      "type": "string",
+      "description": "Human-readable total reading time, e.g. '2 hours'"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.author_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.author_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.author_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

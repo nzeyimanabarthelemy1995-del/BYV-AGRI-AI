@@ -1,0 +1,135 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "field_id": {
+      "type": "string"
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "general",
+        "crops",
+        "livestock",
+        "health",
+        "feed",
+        "inventory"
+      ],
+      "default": "general"
+    },
+    "related_crop_id": {
+      "type": "string"
+    },
+    "related_livestock_id": {
+      "type": "string"
+    },
+    "related_health_id": {
+      "type": "string"
+    },
+    "related_feed_id": {
+      "type": "string"
+    },
+    "related_inventory_id": {
+      "type": "string"
+    },
+    "animal_group": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "assigned",
+        "in_progress",
+        "completed",
+        "verified",
+        "cancelled"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "organization_id",
+    "farm_id",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.organization_id": "{{user.data.organization_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
